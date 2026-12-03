@@ -107,7 +107,8 @@ function loadHeader() {
             <a href="/blog/" class="${navActive(currentPath, '/blog') ? 'active' : ''}">Guides</a>
             <a href="/pages/services" class="${navActive(currentPath, '/pages/services') ? 'active' : ''}">Services</a>
             <a href="/pages/how-it-works" class="${navActive(currentPath, '/pages/how-it-works') ? 'active' : ''}">How It Works</a>
-            <a href="/contact" class="${navActive(currentPath, '/contact') ? 'active' : ''}">Contact</a>
+            <a href="/pages/pricing" class="${navActive(currentPath, '/pages/pricing') ? 'active' : ''}">Pricing</a>
+            <a href="/pages/faq" class="${navActive(currentPath, '/pages/faq') ? 'active' : ''}">FAQ</a>
             <a href="/contact" class="nav-cta">Get in Touch</a>
           </div>
         </div>
@@ -189,13 +190,46 @@ function toggleFAQ(element) {
   document.querySelectorAll('.faq-item.open').forEach(openItem => {
     if (openItem !== item) {
       openItem.classList.remove('open');
-      openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      const q = openItem.querySelector('.faq-question');
+      if (q) q.setAttribute('aria-expanded', 'false');
     }
   });
 
   item.classList.toggle('open');
   element.setAttribute('aria-expanded', !isOpen);
 }
+
+/** Wire ARIA plumbing for every FAQ trigger so `aria-controls`, ids and
+ *  expansion state stay consistent. Keyboard support is handled below. */
+function setupFAQ() {
+  document.querySelectorAll('.faq-item').forEach((item, index) => {
+    const question = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+    if (!question || !answer) return;
+
+    if (!answer.id) answer.id = 'faq-answer-' + index;
+    question.setAttribute('aria-controls', answer.id);
+    question.setAttribute('role', 'button');
+    question.setAttribute('tabindex', '0');
+    if (!question.hasAttribute('aria-expanded')) question.setAttribute('aria-expanded', 'false');
+
+    // Remove any legacy inline keyboard handler; keydown is handled centrally.
+    if (question.hasAttribute('onkeydown')) question.removeAttribute('onkeydown');
+  });
+
+  document.querySelectorAll('.faq-question[onkeydown]').forEach(q => q.removeAttribute('onkeydown'));
+}
+
+// FAQ keyboard support: Enter and Space toggle, matching native button behaviour.
+document.addEventListener('keydown', function(e) {
+  if (e.defaultPrevented) return;
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+  const trigger = e.target && e.target.closest && e.target.closest('.faq-question');
+  if (!trigger) return;
+  e.preventDefault();
+  e.stopPropagation();
+  toggleFAQ(trigger);
+});
 
 // ========== FORM HANDLING ==========
 //
@@ -526,8 +560,28 @@ function showFailureSummaryOnly() {
 
 
 // ========== BLOG FUNCTIONS ==========
+// Curated order: core consumer moving-out guides first, then moving-in
+// guidance, then business/partnership pieces. This changes visual priority
+// only; post count, slugs, dates, titles and metadata are untouched.
+const LISTING_ORDER = [
+  'moving-out-checklist-japan',
+  'rental-deposit-deductions-japan',
+  'leaving-japan-administrative-checklist',
+  'how-to-dispose-furniture-japan',
+  'moving-to-japan-housing-services-support',
+  'hiring-foreign-employees-japan-relocation-support',
+  'partner-with-move-out-japan',
+  'japan-relocation-support-business-opportunities'
+];
+
 function getSortedPosts() {
-  return [...BLOG_POSTS].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const rank = new Map(LISTING_ORDER.map((slug, i) => [slug, i]));
+  return [...BLOG_POSTS].sort((a, b) => {
+    const ra = rank.has(a.slug) ? rank.get(a.slug) : LISTING_ORDER.length;
+    const rb = rank.has(b.slug) ? rank.get(b.slug) : LISTING_ORDER.length;
+    if (ra !== rb) return ra - rb;
+    return new Date(b.date) - new Date(a.date);
+  });
 }
 
 function escapeHtml(value) {
@@ -559,22 +613,36 @@ function loadBlogListing() {
 
   const posts = getSortedPosts();
   container.innerHTML = posts.map(createBlogCard).join('');
+  container.setAttribute('aria-busy', 'false');
+
+  const status = document.getElementById('blogSearchStatus');
+  if (status) status.textContent = posts.length + ' articles listed.';
 }
 
 function searchBlog() {
   const query = document.getElementById('blogSearchInput')?.value.toLowerCase().trim() || '';
   const container = document.getElementById('blog-listing-container');
+  const status = document.getElementById('blogSearchStatus');
   if (!container) return;
 
-  const filtered = BLOG_POSTS.filter(post =>
+  const filtered = getSortedPosts().filter(post =>
     post.title.toLowerCase().includes(query) ||
     post.excerpt.toLowerCase().includes(query) ||
     post.category.toLowerCase().includes(query)
   );
 
+  container.setAttribute('aria-busy', 'false');
   container.innerHTML = filtered.length > 0
     ? filtered.map(createBlogCard).join('')
-    : '<p class="text-center blog-empty" style="grid-column:1/-1; padding:40px;">No articles found. Try a different search term.</p>';
+    : '<p class="blog-empty">No articles found. Try a different search term.</p>';
+
+  if (status) {
+    status.textContent = query
+      ? (filtered.length === 1
+        ? '1 article matches "' + query + '".'
+        : filtered.length + ' articles match "' + query + '".')
+      : filtered.length + ' articles listed.';
+  }
 }
 
 // ========== ACTIVE NAV HIGHLIGHT ==========
@@ -582,7 +650,10 @@ function setActiveNavLink() {
   const currentPath = window.location.pathname;
   document.querySelectorAll('.nav-links a').forEach(link => {
     const href = link.getAttribute('href');
-    if (href && navActive(currentPath, href)) link.classList.add('active');
+    if (href && navActive(currentPath, href)) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
   });
 }
 
@@ -600,6 +671,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Set active nav
   setActiveNavLink();
+
+  // FAQ accessibility wiring (aria-controls, ids, keyboard support)
+  setupFAQ();
 
   // Close mobile menu on link click
   document.addEventListener('click', function(e) {
@@ -629,5 +703,5 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  console.log('🏠 Move Out Japan - Ready to help foreigners in Japan!');
+  console.log('Move Out Japan - Ready to help foreigners in Japan!');
 });
