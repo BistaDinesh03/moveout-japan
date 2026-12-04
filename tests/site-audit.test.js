@@ -185,7 +185,7 @@ test('internal links to the blog index use the canonical /blog/ URL', () => {
 
 test('sitemap.html is current — no stale date, correct copyright', () => {
   const html = read(path.join(ROOT, 'sitemap.html'));
-  assert.match(html, /Last updated: November 24, 2026/,
+  assert.match(html, /Last updated: December 4, 2026/,
     'sitemap.html must carry the date its content last changed');
   assert.ok(!/July 19, 2026/.test(html), 'stale "last updated" date');
 });
@@ -344,7 +344,7 @@ test('the catalogue, sitemap.xml and sitemap.html all carry the new article', ()
   assert.ok(html.includes(`/blog/posts/${SLUG}`), 'sitemap.html missing the new article');
 });
 
-test('the pages whose content changed on 2026-10-11, 2026-11-08, 2026-11-15, 2026-11-20 or 2026-11-24 carry the right lastmod', () => {
+test('the pages whose content changed on 2026-10-11, 2026-11-08, 2026-11-15, 2026-11-20, 2026-11-24 or 2026-12-04 carry the right lastmod', () => {
   const xml = read(path.join(ROOT, 'sitemap.xml'));
 
   const expectations = [
@@ -372,11 +372,15 @@ test('the pages whose content changed on 2026-10-11, 2026-11-08, 2026-11-15, 202
     ['2026-11-20', [
       `${ORIGIN}/blog/posts/hiring-foreign-employees-japan-relocation-support`
     ]],
-    // An eighth article was published and the blog listing and partners page
-    // gained another contextual link on 2026-11-24.
+    // An eighth article was published on 2026-11-24.
     ['2026-11-24', [
+      `${ORIGIN}/blog/posts/japan-relocation-support-business-opportunities`
+    ]],
+    // A ninth article was published, and the blog listing and partners page
+    // gained another contextual link on 2026-12-04.
+    ['2026-12-04', [
       `${ORIGIN}/blog/`,
-      `${ORIGIN}/blog/posts/japan-relocation-support-business-opportunities`,
+      `${ORIGIN}/blog/posts/japan-2027-new-rules-foreign-residents`,
       `${ORIGIN}/partners`
     ]]
   ];

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="moj2027Title moj2027Desc">
+  <title id="moj2027Title">Japan in 2027: new rules for foreign residents</title>
+  <desc id="moj2027Desc">Editorial illustration showing an April 2027 calendar, a residence card outline and a preparation checklist on a navy background with beni-red accents.</desc>
+  <defs>
+    <linearGradient id="moj2027Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f3a"/>
+      <stop offset="1" stop-color="#162f52"/>
+    </linearGradient>
+    <linearGradient id="moj2027Card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf6ec"/>
+      <stop offset="1" stop-color="#efe4d2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="520" fill="url(#moj2027Bg)"/>
+  <circle cx="1090" cy="70" r="240" fill="#b5121b" opacity="0.13"/>
+  <circle cx="1090" cy="70" r="150" fill="#b5121b" opacity="0.18"/>
+  <path d="M0 438 C 210 392, 372 476, 570 438 S 948 388, 1200 438" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <text x="80" y="90" fill="#f4b7bc" font-size="19" font-weight="700" letter-spacing="3">MOVE OUT JAPAN</text>
+    <text x="80" y="132" fill="#e8eef7" font-size="16" font-weight="500" letter-spacing="1">PRACTICAL GUIDE · IMMIGRATION · 2027</text>
+
+    <text x="80" y="206" fill="#ffffff" font-size="46" font-weight="800">Japan in 2027:</text>
+    <text x="80" y="258" fill="#ffffff" font-size="46" font-weight="800">new rules for</text>
+    <text x="80" y="310" fill="#ffffff" font-size="46" font-weight="800">foreign residents</text>
+
+    <rect x="80" y="334" width="70" height="5" rx="2.5" fill="#b5121b"/>
+    <text x="80" y="378" fill="#c9d6e8" font-size="18" font-weight="500">Permanent residence · revocation ·</text>
+    <text x="80" y="406" fill="#c9d6e8" font-size="18" font-weight="500">Employment for Skill Development</text>
+    <text x="80" y="462" fill="#f4b7bc" font-size="14" font-weight="600" letter-spacing="1">LAST CHECKED 4 DECEMBER 2026</text>
+
+    <!-- Calendar card -->
+    <g transform="translate(760 92)">
+      <rect x="0" y="0" width="212" height="270" rx="14" fill="url(#moj2027Card)"/>
+      <rect x="0" y="0" width="212" height="58" rx="14" fill="#b5121b"/>
+      <rect x="0" y="44" width="212" height="14" fill="#b5121b"/>
+      <text x="106" y="38" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="700" letter-spacing="2">APRIL 2027</text>
+
+      <text x="24" y="108" fill="#0b1f3a" font-size="14" font-weight="700" letter-spacing="1">EFFECTIVE</text>
+      <text x="24" y="170" fill="#0b1f3a" font-size="72" font-weight="800">1</text>
+      <text x="84" y="140" fill="#b5121b" font-size="15" font-weight="700">THU</text>
+      <text x="84" y="166" fill="#0b1f3a" font-size="20" font-weight="700">April</text>
+      <text x="24" y="212" fill="#43536b" font-size="13" font-weight="500">Guideline · revocation</text>
+      <text x="24" y="232" fill="#43536b" font-size="13" font-weight="500">new programme</text>
+      <rect x="24" y="248" width="164" height="1" fill="#d8c9b4"/>
+    </g>
+
+    <!-- Residence card outline -->
+    <g transform="translate(1000 212)">
+      <rect x="0" y="0" width="148" height="94" rx="9" fill="#ffffff" opacity="0.96"/>
+      <rect x="0" y="0" width="148" height="22" rx="9" fill="#0b1f3a"/>
+      <rect x="0" y="12" width="148" height="10" fill="#0b1f3a"/>
+      <rect x="14" y="36" width="34" height="42" rx="4" fill="#d9e2ef"/>
+      <circle cx="31" cy="50" r="9" fill="#8fa5c4"/>
+      <path d="M18 76 C 20 62, 42 62, 44 76 Z" fill="#8fa5c4"/>
+      <rect x="58" y="38" width="74" height="6" rx="3" fill="#0b1f3a" opacity="0.82"/>
+      <rect x="58" y="52" width="60" height="5" rx="2.5" fill="#7d8ea6"/>
+      <rect x="58" y="64" width="68" height="5" rx="2.5" fill="#7d8ea6"/>
+      <rect x="58" y="76" width="44" height="5" rx="2.5" fill="#b5121b"/>
+    </g>
+
+    <!-- Checklist -->
+    <g transform="translate(760 388)">
+      <rect x="0" y="0" width="388" height="58" rx="10" fill="#ffffff" opacity="0.10"/>
+      <g fill="#f4b7bc">
+        <circle cx="24" cy="29" r="8" fill="none" stroke="#f4b7bc" stroke-width="2"/>
+        <path d="M20 29 l3 3 l6 -7" fill="none" stroke="#f4b7bc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="136" cy="29" r="8" fill="none" stroke="#f4b7bc" stroke-width="2"/>
+        <path d="M132 29 l3 3 l6 -7" fill="none" stroke="#f4b7bc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="248" cy="29" r="8" fill="none" stroke="#f4b7bc" stroke-width="2"/>
+        <path d="M244 29 l3 3 l6 -7" fill="none" stroke="#f4b7bc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g fill="#e8eef7" font-size="12" font-weight="600" letter-spacing="0.5">
+        <text x="40" y="34">CHECK RECORDS</text>
+        <text x="152" y="34">CONFIRM DATES</text>
+        <text x="264" y="34">PREPARE</text>
+      </g>
+    </g>
+  </g>
+</svg>
