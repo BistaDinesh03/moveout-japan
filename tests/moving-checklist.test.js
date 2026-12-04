@@ -410,7 +410,7 @@ test('the shared navigation CTA points at /contact', () => {
   const navCta = mainJs.match(/<a href="([^"]+)" class="nav-cta"[^>]*>([^<]+)</);
   assert.ok(navCta, 'nav CTA not found in main.js');
   assert.equal(navCta[1], '/contact', 'nav CTA must point at /contact');
-  assert.equal(navCta[2].trim(), 'Get in Touch');
+  assert.equal(navCta[2].trim(), 'Get a Quote');
 });
 
 test('every quote CTA in the site links to /contact with no click handler', () => {
