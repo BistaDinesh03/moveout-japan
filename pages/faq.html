@@ -69,10 +69,16 @@
   <div id="site-header"></div>
 
   <main id="main-content">
-    <section aria-labelledby="page-heading">
+    <section class="page-header" aria-labelledby="page-heading">
       <div class="container">
+        <p class="eyebrow">FAQ</p>
         <h1 id="page-heading">Frequently Asked Questions</h1>
-        <p style="max-width:600px; margin-bottom:40px;">Everything you need to know about moving out and furniture disposal in Japan.</p>
+        <p class="page-lead">Everything you need to know about moving out and furniture disposal in Japan. Answers reflect general practice; check your contract and official sources for your situation.</p>
+      </div>
+    </section>
+
+    <section aria-label="Questions and answers">
+      <div class="container faq-list">
         
         <div class="faq-item">
           <div class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false" role="button" tabindex="0">Can foreigners use this service?<span aria-hidden="true">+</span></div>
@@ -106,10 +112,10 @@
           <div class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false" role="button" tabindex="0">Do I need to be present?<span aria-hidden="true">+</span></div>
           <div class="faq-answer"><p>Yes, someone needs to be present to grant access. If you cannot be there, a trusted friend, colleague, or your real estate agent can be present instead.</p></div>
         </div>
+      </div>
 
-        <div class="text-center mt-40">
-          <a href="/contact" class="cta-btn">Still have questions? Get in touch</a>
-        </div>
+      <div class="container text-center mt-40">
+        <a href="/contact" class="cta-btn">Still have questions? Get in touch</a>
       </div>
     </section>
   </main>
