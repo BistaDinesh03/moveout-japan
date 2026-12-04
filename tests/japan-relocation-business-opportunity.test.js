@@ -252,7 +252,7 @@ test('the article does not promise transferable assets or guaranteed outcomes', 
 
 test('the catalogue lists the guide with the right date and category', () => {
   const posts = readBlogPosts();
-  assert.equal(posts.length, 8, `expected 8 published articles, found ${posts.length}`);
+  assert.equal(posts.length, 9, `expected 9 published articles, found ${posts.length}`);
   const post = posts.find((p) => p.slug === SLUG);
   assert.ok(post, 'the business-opportunity guide is missing from BLOG_POSTS');
   assert.equal(post.date, PUB_DATE);
@@ -273,20 +273,20 @@ test('sitemap.xml lists the guide and refreshed blog and partner pages', () => {
     assert.match(block, new RegExp(`<lastmod>\\s*${date}\\s*</lastmod>`));
   };
   check(CANONICAL, PUB_DATE);
-  check(`${ORIGIN}/blog/`, PUB_DATE);
-  check(`${ORIGIN}/partners`, PUB_DATE);
+  check(`${ORIGIN}/blog/`, '2026-12-04');
+  check(`${ORIGIN}/partners`, '2026-12-04');
 });
 
 test('sitemap.html advertises the guide and the current counts', () => {
   const html = read(path.join(ROOT, 'sitemap.html'));
   assert.ok(html.includes(`/blog/posts/${SLUG}`), 'sitemap.html missing the new guide');
-  assert.match(html, /Blog &(?:amp;)? Guides <span class="total-pages">9 pages<\/span>/);
-  assert.match(html, /Last updated: November 24, 2026/);
+  assert.match(html, /Blog &(?:amp;)? Guides <span class="total-pages">10 pages<\/span>/);
+  assert.match(html, /Last updated: December 4, 2026/);
 });
 
 test('the partners page links to the business-opportunity guide', () => {
   const partners = read(path.join(ROOT, 'partners.html'));
   assert.ok(partners.includes(`href="/blog/posts/${SLUG}"`),
     'partners page should link to the business-opportunity guide');
-  assert.match(partners, /Page updated 24 November 2026/);
+  assert.match(partners, /Page updated 4 December 2026/);
 });

@@ -10,6 +10,14 @@
 // `tests/blog.test.js` enforces this — do not add an entry without a file.
 const BLOG_POSTS = [
   {
+    slug: 'japan-2027-new-rules-foreign-residents',
+    title: 'Japan in 2027: New Rules for Foreign Residents — What Changes and What to Prepare',
+    excerpt: 'The revised permanent-residence guideline, the new revocation framework, Employment for Skill Development and planned data-sharing: what changes on 1 April 2027.',
+    category: 'Immigration',
+    date: '2026-12-04',
+    image: '/assets/images/blog/japan-2027-new-rules-social.png'
+  },
+  {
     slug: 'japan-relocation-support-business-opportunities',
     title: 'Japan Relocation Support for Foreign Residents: An Opportunity for Agencies and Business Partners',
     excerpt: 'Why practical relocation information matters for foreign residents and the businesses that serve them, and how agencies, providers and buyers can work with Move Out Japan.',
@@ -567,6 +575,7 @@ const LISTING_ORDER = [
   'moving-out-checklist-japan',
   'rental-deposit-deductions-japan',
   'leaving-japan-administrative-checklist',
+  'japan-2027-new-rules-foreign-residents',
   'how-to-dispose-furniture-japan',
   'moving-to-japan-housing-services-support',
   'hiring-foreign-employees-japan-relocation-support',
