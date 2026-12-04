@@ -73,7 +73,7 @@
   --container: 1180px;
   --measure: 68ch;
   --measure-narrow: 52ch;
-  --header-h: 76px;
+  --header-h: 80px;
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -123,7 +123,11 @@ video {
   height: auto;
 }
 
-img {
+/* Content images get a paper-toned placeholder while they load. Header and
+   footer logos are transparent SVGs and must NOT inherit this box, or a pale
+   rectangle appears behind the artwork on the navy bar. */
+.article-content img,
+.article-figure img {
   background: var(--color-kinari-200);
 }
 
@@ -290,6 +294,7 @@ tbody tr:nth-child(even) {
 
 .hero :focus-visible,
 .cta-band :focus-visible,
+.navbar :focus-visible,
 .site-footer :focus-visible,
 footer :focus-visible {
   outline-color: var(--color-kinari-50);
@@ -516,7 +521,7 @@ main > article {
   min-height: var(--header-h);
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
 }
 
 .nav-logo,
@@ -526,6 +531,10 @@ main > article {
   align-items: center;
 }
 
+.nav-logo {
+  padding-right: 0.75rem;
+}
+
 .nav-logo img {
   width: auto;
   height: 40px;
@@ -533,23 +542,28 @@ main > article {
 
 .footer-logo img {
   width: auto;
-  height: 42px;
+  height: 40px;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(0.85rem, 1.7vw, 1.5rem);
+  gap: clamp(1rem, 2vw, 1.75rem);
 }
 
 .nav-links > a {
   position: relative;
-  padding: 0.4rem 0;
+  padding: 0.45rem 0;
   color: var(--color-kinari-50);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   font-weight: 500;
+  letter-spacing: 0.005em;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.nav-links > a:not(.nav-cta):hover {
+  color: #fff;
 }
 
 .nav-links > a:not(.nav-cta)::after {
@@ -566,6 +580,7 @@ main > article {
 }
 
 .nav-links > a:not(.nav-cta):hover::after,
+.nav-links > a:not(.nav-cta):focus-visible::after,
 .nav-links > a.active:not(.nav-cta)::after,
 .nav-links > a[aria-current="page"]:not(.nav-cta)::after {
   transform: scaleX(1);
@@ -576,26 +591,30 @@ main > article {
   color: #fff;
 }
 
-.nav-cta {
+/* Higher specificity than `.nav-links > a` so the button keeps its own
+   padding, type scale and alignment. */
+.nav-links > a.nav-cta {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
-  padding: 0.55rem 1rem;
+  padding: 0.5rem 1.25rem;
   border: 1px solid var(--color-beni-600);
   border-radius: var(--radius-xs);
   background: var(--color-beni-600);
   color: #fff;
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
   text-decoration: none;
-  transition: background var(--transition), border-color var(--transition);
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
 }
 
-.nav-cta:hover {
-  border-color: var(--color-kinari-50);
-  background: var(--color-kinari-50);
-  color: var(--color-ink-900);
+.nav-links > a.nav-cta:hover {
+  border-color: var(--color-beni-700);
+  background: var(--color-beni-700);
+  color: #fff;
 }
 
 .hamburger {
@@ -671,22 +690,24 @@ main > article {
   margin: 1.35rem 0 0;
   color: var(--color-on-dark-muted);
   font-size: clamp(1.08rem, 2vw, 1.3rem);
-  line-height: 1.7;
+  line-height: 1.68;
 }
 
 .hero-actions,
 .cta-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 1.8rem;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2rem;
 }
 
 .hero-note {
   max-width: 44ch;
   margin: 1.5rem 0 0;
-  color: #b7c4d4;
-  font-size: 0.88rem;
+  color: var(--color-on-dark-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
 }
 
 .hero-panel {
@@ -744,8 +765,9 @@ main > article {
 
 .hero-panel-note {
   margin: 1.25rem 0 0;
-  color: #b7c4d4;
-  font-size: 0.84rem;
+  color: var(--color-on-dark-muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
 }
 
 .hero-seal {
@@ -802,14 +824,14 @@ main > article {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  padding: 0.82rem 1.35rem;
+  padding: 0.85rem 1.45rem;
   border: 1px solid var(--color-ink-900);
   border-radius: var(--radius-xs);
   background: var(--color-ink-900);
   color: var(--color-kinari-50);
   font-family: var(--font-ui);
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 600;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -1221,7 +1243,7 @@ main > article {
   display: inline-block;
   margin-right: 0.55rem;
   color: var(--color-muted);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -1246,13 +1268,14 @@ main > article {
 .blog-card p {
   margin-bottom: 1.25rem;
   color: var(--color-muted);
-  font-size: 0.94rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
 }
 
 .blog-read-more {
   margin-top: auto;
   color: var(--color-ink-900);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
@@ -1356,8 +1379,9 @@ main > article {
   display: block;
   margin-bottom: 0.45rem;
   color: var(--color-ink-900);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   font-weight: 700;
+  line-height: 1.4;
 }
 
 .form-group input,
@@ -1946,7 +1970,8 @@ footer {
   max-width: 38ch;
   margin: 1rem 0 0;
   color: var(--color-on-dark-muted);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
 }
 
 .footer-contact a {
@@ -1965,9 +1990,10 @@ footer {
 
 .footer-col a {
   display: block;
-  margin: 0.45rem 0;
+  margin: 0.5rem 0;
   color: var(--color-on-dark-muted);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   text-decoration: none;
 }
 
@@ -1988,8 +2014,8 @@ footer {
 .footer-copyright,
 .footer-note {
   margin: 0;
-  color: #aeb9c7;
-  font-size: 0.78rem;
+  color: #b6c1cf;
+  font-size: 0.8rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -2181,9 +2207,12 @@ footer {
     display: none;
   }
 
-  .nav-cta {
+  .nav-links > a.nav-cta {
+    min-height: 48px;
     margin-top: 1rem;
-    border-bottom: 0 !important;
+    padding: 0.7rem 1.25rem;
+    border-bottom: 0;
+    font-size: 0.9375rem;
   }
 
   .hero-grid {
@@ -2237,7 +2266,11 @@ footer {
   }
 
   .nav-logo img {
-    height: 34px;
+    height: 36px;
+  }
+
+  .footer-logo img {
+    height: 38px;
   }
 
   .hero {

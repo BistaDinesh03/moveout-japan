@@ -109,7 +109,7 @@ function loadHeader() {
             <a href="/pages/how-it-works" class="${navActive(currentPath, '/pages/how-it-works') ? 'active' : ''}">How It Works</a>
             <a href="/pages/pricing" class="${navActive(currentPath, '/pages/pricing') ? 'active' : ''}">Pricing</a>
             <a href="/pages/faq" class="${navActive(currentPath, '/pages/faq') ? 'active' : ''}">FAQ</a>
-            <a href="/contact" class="nav-cta">Get in Touch</a>
+            <a href="/contact" class="nav-cta">Get a Quote</a>
           </div>
         </div>
       </nav>

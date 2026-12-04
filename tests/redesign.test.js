@@ -38,7 +38,7 @@ test('shared navigation includes core links and exact pinned CTA', () => {
   const main = read('assets/js/main.js');
   assert.match(main, /<a href="\/pages\/pricing"[^>]*>Pricing<\/a>/);
   assert.match(main, /<a href="\/pages\/faq"[^>]*>FAQ<\/a>/);
-  assert.match(main, /<a href="\/contact" class="nav-cta">Get in Touch<\/a>/);
+  assert.match(main, /<a href="\/contact" class="nav-cta">Get a Quote<\/a>/);
   assert.match(main, /aria-current', 'page'/);
   assert.match(main, /aria-label="Open menu" aria-expanded="false"/);
   assert.match(main, /aria-controls="navLinks"/);
