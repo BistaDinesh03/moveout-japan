@@ -78,6 +78,8 @@ node --test
 - **Website:** https://moveoutjapan.pages.dev
 - **Source code:** https://github.com/BistaDinesh03/moveout-japan
 
+Development documentation: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) — architecture, routing rules, contact-form setup, testing and deployment.
+
 ---
 
 *Move Out Japan is an independently operated project. Information on this website is general guidance, not legal advice. Service arrangements and availability must be confirmed with the relevant provider.*

@@ -205,6 +205,20 @@ const server = http.createServer((req, res) => {
       res.setHeader('X-Preview-Rule', `rewrite ${rule.source} -> ${rule.target}`);
       break;
     }
+    if (rule.status === 404) {
+      // Cloudflare serves the target file with a genuine 404 status.
+      const targetFile = statOrNull(path.join(ROOT, rule.target));
+      res.setHeader('X-Preview-Rule', `404 ${rule.source} -> ${rule.target}`);
+      if (targetFile) {
+        res.setHeader('Content-Type', MIME[path.extname(rule.target).toLowerCase()] || 'application/octet-stream');
+        res.writeHead(404, { 'Content-Length': targetFile.size });
+        fs.createReadStream(path.join(ROOT, rule.target)).pipe(res);
+      } else {
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('404 Not Found');
+      }
+      return;
+    }
     res.writeHead(rule.status, { Location: rule.target, 'X-Preview-Rule': `${rule.source} -> ${rule.target}` });
     res.end();
     return;
