@@ -44,6 +44,17 @@ test('the About page is discoverable: footer, sitemap.xml and sitemap.html', () 
   assert.match(html, /Main Pages <span class="total-pages">10 pages<\/span>/);
 });
 
+test('hosted /docs/* answers 404 while the repository file stays in place', () => {
+  const redirects = read('_redirects');
+  assert.match(redirects, /^\/docs\/\*\s+\/404\.html\s+404$/m,
+    'expected a /docs/* -> /404.html 404 rule in _redirects');
+  assert.ok(fs.existsSync(path.join(ROOT, 'docs/DEVELOPMENT.md')),
+    'docs/DEVELOPMENT.md must remain in the repository (GitHub)');
+
+  const readme = read('README.md');
+  assert.ok(readme.includes('](docs/DEVELOPMENT.md)'), 'README must link to docs/DEVELOPMENT.md');
+});
+
 test('no Terms page was invented', () => {
   assert.ok(!fs.existsSync(path.join(ROOT, 'terms.html')),
     'a Terms page must not be created until operating terms are confirmed');

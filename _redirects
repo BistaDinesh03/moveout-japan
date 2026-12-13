@@ -17,6 +17,11 @@
 /research/*     /  301
 /functions/*    /  301
 
+# Developer documentation lives in the GitHub repository (docs/) but is not
+# published site content, so the hosted copy answers a genuine 404. The file
+# itself is unaffected in the repository.
+/docs/*         /404.html  404
+
 /how-it-works      /pages/how-it-works.html        200
 /services          /pages/services.html            200
 /pricing           /pages/pricing.html             200
