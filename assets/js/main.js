@@ -10,6 +10,14 @@
 // `tests/blog.test.js` enforces this — do not add an entry without a file.
 const BLOG_POSTS = [
   {
+    slug: 'leaving-japan-2027-furniture-appliance-disposal',
+    title: 'Leaving Japan in 2027? What to Do With Furniture, Appliances and Unwanted Items',
+    excerpt: 'A departure-focused disposal plan: municipal bulky waste, appliance recycling, resale and donation, and how to check a collector\u2019s licence before you move.',
+    category: 'Moving Out',
+    date: '2026-12-13',
+    image: '/assets/images/blog/leaving-japan-2027-disposal-social.png'
+  },
+  {
     slug: 'japan-2027-new-rules-foreign-residents',
     title: 'Japan in 2027: New Rules for Foreign Residents — What Changes and What to Prepare',
     excerpt: 'The revised permanent-residence guideline, the new revocation framework, Employment for Skill Development and planned data-sharing: what changes on 1 April 2027.',
@@ -575,6 +583,7 @@ const LISTING_ORDER = [
   'moving-out-checklist-japan',
   'rental-deposit-deductions-japan',
   'leaving-japan-administrative-checklist',
+  'leaving-japan-2027-furniture-appliance-disposal',
   'japan-2027-new-rules-foreign-residents',
   'how-to-dispose-furniture-japan',
   'moving-to-japan-housing-services-support',
