@@ -92,6 +92,7 @@ test('every indexable page is present in the sitemap', () => {
 
   const expected = [
     '/',
+    '/about',
     '/contact',
     '/privacy',
     '/pages/how-it-works',

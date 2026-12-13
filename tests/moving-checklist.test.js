@@ -147,7 +147,7 @@ test('publication dates are real and consistent across meta tags', () => {
   assert.match(pub[1], /^\d{4}-\d{2}-\d{2}$/);
   assert.match(mod[1], /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(pub[1], PUB_DATE, 'published date must be the actual publication date');
-  assert.equal(mod[1], PUB_DATE);
+  assert.equal(mod[1], '2026-12-13', 'modified date is the Phase A+B truth-copy revision');
   assert.ok(new Date(pub[1]).getTime() <= Date.now(), 'published date is in the future');
   assert.ok(new Date(mod[1]).getTime() <= Date.now(), 'modified date is in the future');
 });
@@ -188,7 +188,7 @@ test('BlogPosting structured data matches the page', () => {
   assert.equal(post.headline, 'The Complete Moving Out Checklist in Japan for Foreigners');
   assert.ok(post.description && post.description.length > 50, 'description missing or too short');
   assert.equal(post.datePublished, PUB_DATE);
-  assert.equal(post.dateModified, PUB_DATE);
+  assert.equal(post.dateModified, '2026-12-13');
 
   assert.ok(post.mainEntityOfPage && post.mainEntityOfPage['@id'] === CANONICAL,
     'mainEntityOfPage must be the canonical URL');
@@ -365,7 +365,7 @@ test('sitemap.xml lists the article with the right URL and lastmod', () => {
   assert.ok(block, 'could not locate the article <url> entry');
   const lastmod = block.match(/<lastmod>\s*([^<]+?)\s*<\/lastmod>/);
   assert.ok(lastmod, 'article entry is missing <lastmod>');
-  assert.equal(lastmod[1], PUB_DATE, 'lastmod must be the article publication date');
+  assert.equal(lastmod[1], '2026-12-13', 'lastmod must be the last content-change date');
   assert.ok(new Date(lastmod[1]).getTime() <= Date.now(), 'lastmod is in the future');
 });
 

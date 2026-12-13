@@ -201,15 +201,15 @@ test('the homepage carries the required headline, description and CTAs', () => {
   const html = read('index.html');
 
   assert.ok(
-    html.includes('Moving and Living in Japan, Made Easier.'),
+    html.includes("Moving out in Japan? Let's make the practical part easier."),
     'required homepage headline missing'
   );
   assert.ok(
-    html.includes('Practical English-language guides and helpful resources for moving, settling in, and managing everyday life in Japan.'),
+    html.includes('Practical guidance and connections to suitable local service providers for furniture disposal, appliance recycling and moving-related needs.'),
     'required homepage description missing'
   );
-  assert.ok(html.includes('Explore Guides'), 'primary CTA missing');
-  assert.ok(html.includes('Get in Touch'), 'secondary CTA missing');
+  assert.ok(html.includes('Get a Quote'), 'primary CTA missing');
+  assert.ok(html.includes('Explore Services'), 'secondary CTA missing');
 });
 
 test('the homepage links only to real, published content', () => {

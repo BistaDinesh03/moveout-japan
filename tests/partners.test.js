@@ -393,7 +393,7 @@ test('sitemap.html lists all three pages and the updated counts', () => {
   for (const href of [`/blog/posts/${SLUG}`, '/partners', '/pages/affiliate-disclosure']) {
     assert.ok(html.includes(`href="${href}"`), `sitemap.html missing ${href}`);
   }
-  assert.match(html, /Main Pages <span class="total-pages">9 pages<\/span>/);
+  assert.match(html, /Main Pages <span class="total-pages">10 pages<\/span>/);
   assert.match(html, /Blog &(?:amp;)? Guides <span class="total-pages">11 pages<\/span>/);
   assert.match(html, /Last updated: December 13, 2026/);
 });

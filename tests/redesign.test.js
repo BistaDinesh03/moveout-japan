@@ -18,6 +18,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 const HTML_PAGES = [
   'index.html',
+  'about.html',
   'contact.html',
   'partners.html',
   'privacy.html',
@@ -106,10 +107,10 @@ test('design system is flat, editorial and responsive', () => {
 
 test('honest conversion paths and no invented credibility', () => {
   const home = read('index.html');
-  assert.ok(home.includes('Moving and Living in Japan, Made Easier.'));
-  assert.ok(home.includes('Practical English-language guides and helpful resources for moving, settling in, and managing everyday life in Japan.'));
-  assert.ok(home.includes('Explore Guides'));
-  assert.ok(home.includes('Get in Touch'));
+  assert.ok(home.includes("Moving out in Japan? Let's make the practical part easier."));
+  assert.ok(home.includes('Practical guidance and connections to suitable local service providers for furniture disposal, appliance recycling and moving-related needs.'));
+  assert.ok(home.includes('Explore Services'));
+  assert.ok(home.includes('Get a Quote'));
   assert.ok(home.includes('href="/contact"'));
   assert.ok(!/testimonial|star rating|official partner|nationwide service|certified|insured/i.test(home.replace(/not a\b|no invented[\s\S]*?\./gi, '')));
 
