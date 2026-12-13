@@ -246,7 +246,7 @@ test('metadata and canonical URLs are correct', () => {
   const mod = articleHtml.match(/<meta property="article:modified_time" content="([^"]+)">/);
   assert.ok(pub && mod, 'published/modified meta tags required');
   assert.equal(pub[1], PUB_DATE, 'published date must be the actual publication date');
-  assert.equal(mod[1], PUB_DATE);
+  assert.equal(mod[1], '2026-12-13', 'modified date is the Phase A+B truth-copy revision');
   assert.ok(new Date(pub[1]).getTime() <= Date.now(), 'published date is in the future');
 });
 
@@ -258,7 +258,7 @@ test('structured data parses and matches the page', () => {
   assert.ok(post, 'missing BlogPosting JSON-LD');
   assert.equal(post.headline, 'Moving Out of Japan: The Administrative Checklist Foreigners Often Miss');
   assert.equal(post.datePublished, PUB_DATE);
-  assert.equal(post.dateModified, PUB_DATE);
+  assert.equal(post.dateModified, '2026-12-13');
   assert.ok(post.mainEntityOfPage && post.mainEntityOfPage['@id'] === CANONICAL);
 
   const crumb = blocks.find((b) => b['@type'] === 'BreadcrumbList');
@@ -338,7 +338,7 @@ test('the catalogue, sitemap.xml and sitemap.html all carry the new article', ()
   const block = xml.split(/<url>/).find((b) => b.includes(CANONICAL));
   assert.ok(block, `sitemap.xml missing ${CANONICAL}`);
   const lastmod = block.match(/<lastmod>\s*([^<]+?)\s*<\/lastmod>/);
-  assert.ok(lastmod && lastmod[1] === PUB_DATE, 'sitemap lastmod must be the publication date');
+  assert.ok(lastmod && lastmod[1] === '2026-12-13', 'sitemap lastmod must be the last content-change date');
 
   const html = read(path.join(ROOT, 'sitemap.html'));
   assert.ok(html.includes(`/blog/posts/${SLUG}`), 'sitemap.html missing the new article');
@@ -348,17 +348,7 @@ test('the pages whose content changed on 2026-10-11, 2026-11-08, 2026-11-15, 202
   const xml = read(path.join(ROOT, 'sitemap.xml'));
 
   const expectations = [
-    ['2026-10-11', [
-      `${ORIGIN}/contact`,
-      `${ORIGIN}/pages/how-it-works`,
-      `${ORIGIN}/pages/services`,
-      `${ORIGIN}/pages/pricing`,
-      `${ORIGIN}/pages/faq`
-    ]],
-    // The homepage preview changed when the fifth article was added on
-    // 2026-11-08, even though its static HTML did not.
     ['2026-11-08', [
-      `${ORIGIN}/`,
       `${ORIGIN}/blog/posts/partner-with-move-out-japan`,
       `${ORIGIN}/pages/affiliate-disclosure`
     ]],
@@ -380,12 +370,27 @@ test('the pages whose content changed on 2026-10-11, 2026-11-08, 2026-11-15, 202
     ['2026-12-04', [
       `${ORIGIN}/blog/posts/japan-2027-new-rules-foreign-residents`
     ]],
-    // A tenth article was published, and the blog listing and partners page
-    // gained another contextual link on 2026-12-13.
+    // On 2026-12-13 a tenth article was published (blog listing and partners
+    // gained links), and the Phase A+B brand/content redesign changed the
+    // homepage, service pages, contact, FAQ, partners, privacy, blog hub
+    // meta, added the About page, and applied truth-copy fixes in four
+    // articles. All carry the 2026-12-13 lastmod.
     ['2026-12-13', [
+      `${ORIGIN}/`,
+      `${ORIGIN}/about`,
+      `${ORIGIN}/contact`,
+      `${ORIGIN}/pages/how-it-works`,
+      `${ORIGIN}/pages/services`,
+      `${ORIGIN}/pages/pricing`,
+      `${ORIGIN}/pages/faq`,
       `${ORIGIN}/blog/`,
+      `${ORIGIN}/partners`,
+      `${ORIGIN}/privacy`,
       `${ORIGIN}/blog/posts/leaving-japan-2027-furniture-appliance-disposal`,
-      `${ORIGIN}/partners`
+      `${ORIGIN}/blog/posts/how-to-dispose-furniture-japan`,
+      `${ORIGIN}/blog/posts/rental-deposit-deductions-japan`,
+      `${ORIGIN}/blog/posts/leaving-japan-administrative-checklist`,
+      `${ORIGIN}/blog/posts/moving-out-checklist-japan`
     ]]
   ];
 

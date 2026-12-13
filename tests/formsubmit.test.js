@@ -92,7 +92,7 @@ test('privacy notice describes FormSubmit and its policy', () => {
   assert.match(privacy, /FormSubmit/);
   assert.match(privacy, /https:\/\/formsubmit\.co\/privacy\.pdf/);
   assert.match(privacy, /Reply-To/i);
-  assert.match(privacy, /Last updated: 20 November 2026/);
+  assert.match(privacy, /Last updated: 13 December 2026/);
 });
 
 test('mailto fallback stays available and includes submission context', () => {

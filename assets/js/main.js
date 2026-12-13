@@ -162,6 +162,7 @@ function loadFooter() {
         </nav>
         <nav class="footer-col" aria-label="Move Out Japan">
           <h2>Move Out Japan</h2>
+          <a href="/about">About</a>
           <a href="/pages/how-it-works">How it works</a>
           <a href="/pages/services">Services</a>
           <a href="/pages/pricing">Pricing</a>
