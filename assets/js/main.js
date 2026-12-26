@@ -10,6 +10,14 @@
 // `tests/blog.test.js` enforces this — do not add an entry without a file.
 const BLOG_POSTS = [
   {
+    slug: 'moving-in-japan-spring-2027-checklist',
+    title: 'Moving in Japan in Spring 2027: A Practical Checklist for Foreign Residents',
+    excerpt: 'A source-based checklist for a spring move in Japan: planning around the peak, municipal move-out and move-in steps, MyNaPortal limits, disposal, recycling and a timeline.',
+    category: 'Moving In',
+    date: '2026-12-26',
+    image: '/assets/images/blog/moving-in-japan-spring-2027-social.png'
+  },
+  {
     slug: 'leaving-japan-2027-furniture-appliance-disposal',
     title: 'Leaving Japan in 2027? What to Do With Furniture, Appliances and Unwanted Items',
     excerpt: 'A departure-focused disposal plan: municipal bulky waste, appliance recycling, resale and donation, and how to check a collector\u2019s licence before you move.',
@@ -587,6 +595,7 @@ const LISTING_ORDER = [
   'leaving-japan-2027-furniture-appliance-disposal',
   'japan-2027-new-rules-foreign-residents',
   'how-to-dispose-furniture-japan',
+  'moving-in-japan-spring-2027-checklist',
   'moving-to-japan-housing-services-support',
   'hiring-foreign-employees-japan-relocation-support',
   'partner-with-move-out-japan',

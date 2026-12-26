@@ -185,7 +185,7 @@ test('internal links to the blog index use the canonical /blog/ URL', () => {
 
 test('sitemap.html is current — no stale date, correct copyright', () => {
   const html = read(path.join(ROOT, 'sitemap.html'));
-  assert.match(html, /Last updated: December 13, 2026/,
+  assert.match(html, /Last updated: December 26, 2026/,
     'sitemap.html must carry the date its content last changed');
   assert.ok(!/July 19, 2026/.test(html), 'stale "last updated" date');
 });
@@ -344,7 +344,7 @@ test('the catalogue, sitemap.xml and sitemap.html all carry the new article', ()
   assert.ok(html.includes(`/blog/posts/${SLUG}`), 'sitemap.html missing the new article');
 });
 
-test('the pages whose content changed on 2026-10-11, 2026-11-08, 2026-11-15, 2026-11-20, 2026-11-24, 2026-12-04 or 2026-12-13 carry the right lastmod', () => {
+test('the pages whose content changed on 2026-10-11, 2026-11-08, 2026-11-15, 2026-11-20, 2026-11-24, 2026-12-04, 2026-12-13 or 2026-12-26 carry the right lastmod', () => {
   const xml = read(path.join(ROOT, 'sitemap.xml'));
 
   const expectations = [
@@ -383,7 +383,6 @@ test('the pages whose content changed on 2026-10-11, 2026-11-08, 2026-11-15, 202
       `${ORIGIN}/pages/services`,
       `${ORIGIN}/pages/pricing`,
       `${ORIGIN}/pages/faq`,
-      `${ORIGIN}/blog/`,
       `${ORIGIN}/partners`,
       `${ORIGIN}/privacy`,
       `${ORIGIN}/blog/posts/leaving-japan-2027-furniture-appliance-disposal`,
@@ -391,6 +390,12 @@ test('the pages whose content changed on 2026-10-11, 2026-11-08, 2026-11-15, 202
       `${ORIGIN}/blog/posts/rental-deposit-deductions-japan`,
       `${ORIGIN}/blog/posts/leaving-japan-administrative-checklist`,
       `${ORIGIN}/blog/posts/moving-out-checklist-japan`
+    ]],
+    // On 2026-12-26 an eleventh article was published and the blog listing
+    // gained its card and link. Those two URLs carry the new date.
+    ['2026-12-26', [
+      `${ORIGIN}/blog/`,
+      `${ORIGIN}/blog/posts/moving-in-japan-spring-2027-checklist`
     ]]
   ];
 
