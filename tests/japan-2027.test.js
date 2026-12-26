@@ -324,7 +324,7 @@ test('internal links are extensionless and cover the real conversion paths', () 
 
 test('the catalogue lists the guide with the right date, category and image', () => {
   const posts = readBlogPosts();
-  assert.equal(posts.length, 10, `expected 10 published articles, found ${posts.length}`);
+  assert.equal(posts.length, 11, `expected 11 published articles, found ${posts.length}`);
   const post = posts.find((p) => p.slug === SLUG);
   assert.ok(post, 'the 2027 guide is missing from BLOG_POSTS');
   assert.equal(post.title, TITLE);
@@ -360,15 +360,15 @@ test('sitemap.xml lists the guide and updated hub dates', () => {
     assert.match(block, new RegExp(`<lastmod>\\s*${date}\\s*</lastmod>`));
   };
   check(CANONICAL, PUB_DATE);
-  check(`${ORIGIN}/blog/`, '2026-12-13');
+  check(`${ORIGIN}/blog/`, '2026-12-26');
   check(`${ORIGIN}/partners`, '2026-12-13');
 });
 
 test('sitemap.html advertises the guide and the current counts', () => {
   const html = read(path.join(ROOT, 'sitemap.html'));
   assert.ok(html.includes(`/blog/posts/${SLUG}`), 'sitemap.html missing the new guide');
-  assert.match(html, /Blog &(?:amp;)? Guides <span class="total-pages">11 pages<\/span>/);
-  assert.match(html, /Last updated: December 13, 2026/);
+  assert.match(html, /Blog &(?:amp;)? Guides <span class="total-pages">12 pages<\/span>/);
+  assert.match(html, /Last updated: December 26, 2026/);
 });
 
 test('the partners page links to the guide with a current date', () => {
