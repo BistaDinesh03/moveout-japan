@@ -10,6 +10,14 @@
 // `tests/blog.test.js` enforces this — do not add an entry without a file.
 const BLOG_POSTS = [
   {
+    slug: 'japan-pension-refund-leaving-2027',
+    title: 'Japan Pension Refund When Leaving in 2027: The Dattai Ichijikin Guide',
+    excerpt: 'A source-based guide to the pension lump-sum withdrawal payment for foreign residents leaving in 2027: eligibility, the two-year deadline, 20.42% tax, the tax-agent refund route and what changes next.',
+    category: 'Moving Out',
+    date: '2026-12-28',
+    image: '/assets/images/blog/japan-pension-refund-leaving-2027-social.png'
+  },
+  {
     slug: 'moving-in-japan-spring-2027-checklist',
     title: 'Moving in Japan in Spring 2027: A Practical Checklist for Foreign Residents',
     excerpt: 'A source-based checklist for a spring move in Japan: planning around the peak, municipal move-out and move-in steps, MyNaPortal limits, disposal, recycling and a timeline.',
@@ -592,6 +600,7 @@ const LISTING_ORDER = [
   'moving-out-checklist-japan',
   'rental-deposit-deductions-japan',
   'leaving-japan-administrative-checklist',
+  'japan-pension-refund-leaving-2027',
   'leaving-japan-2027-furniture-appliance-disposal',
   'japan-2027-new-rules-foreign-residents',
   'how-to-dispose-furniture-japan',
