@@ -394,8 +394,8 @@ test('sitemap.html lists all three pages and the updated counts', () => {
     assert.ok(html.includes(`href="${href}"`), `sitemap.html missing ${href}`);
   }
   assert.match(html, /Main Pages <span class="total-pages">10 pages<\/span>/);
-  assert.match(html, /Blog &(?:amp;)? Guides <span class="total-pages">12 pages<\/span>/);
-  assert.match(html, /Last updated: December 26, 2026/);
+  assert.match(html, /Blog &(?:amp;)? Guides <span class="total-pages">13 pages<\/span>/);
+  assert.match(html, /Last updated: December 28, 2026/);
 });
 
 test('the shared footer and contact page link to the new pages', () => {

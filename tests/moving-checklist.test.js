@@ -340,7 +340,7 @@ test('the catalogue advertises exactly the articles that exist', () => {
 
   assert.deepEqual(slugs, files, 'catalogue and article files have diverged');
   assert.ok(slugs.includes(SLUG), `catalogue must list ${SLUG}`);
-  assert.equal(slugs.length, 11, `expected exactly 11 published articles, found ${slugs.length}`);
+  assert.equal(slugs.length, 12, `expected exactly 12 published articles, found ${slugs.length}`);
 });
 
 test('catalogue date matches the article publication date', () => {
@@ -381,7 +381,7 @@ test('sitemap.html advertises every published article and no others', () => {
   const count = html.match(/Blog &amp; Guides <span class="total-pages">([^<]+)<\/span>/)
     || html.match(/Blog & Guides <span class="total-pages">([^<]+)<\/span>/);
   assert.ok(count, 'missing blog page count');
-  assert.equal(count[1], '12 pages', 'page count must cover blog home + 11 articles');
+  assert.equal(count[1], '13 pages', 'page count must cover blog home + 12 articles');
 });
 
 test('the blog index renders from the catalogue, so the article will appear', () => {

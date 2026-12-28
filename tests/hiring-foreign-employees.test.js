@@ -277,7 +277,7 @@ test('quote CTAs point at the contact page and no fake system is advertised', ()
 
 test('the catalogue lists the guide with the right date and category', () => {
   const posts = readBlogPosts();
-  assert.equal(posts.length, 11, `expected 11 published articles, found ${posts.length}`);
+  assert.equal(posts.length, 12, `expected 12 published articles, found ${posts.length}`);
   const post = posts.find((p) => p.slug === SLUG);
   assert.ok(post, 'the employer guide is missing from BLOG_POSTS');
   assert.equal(post.date, PUB_DATE);
@@ -298,15 +298,15 @@ test('sitemap.xml lists the guide and refreshed blog and partner pages', () => {
     assert.match(block, new RegExp(`<lastmod>\\s*${date}\\s*</lastmod>`));
   };
   check(CANONICAL, PUB_DATE);
-  check(`${ORIGIN}/blog/`, '2026-12-26');
+  check(`${ORIGIN}/blog/`, '2026-12-28');
   check(`${ORIGIN}/partners`, '2026-12-13');
 });
 
 test('sitemap.html advertises the guide and the current counts', () => {
   const html = read(path.join(ROOT, 'sitemap.html'));
   assert.ok(html.includes(`/blog/posts/${SLUG}`), 'sitemap.html missing the new guide');
-  assert.match(html, /Blog &(?:amp;)? Guides <span class="total-pages">12 pages<\/span>/);
-  assert.match(html, /Last updated: December 26, 2026/);
+  assert.match(html, /Blog &(?:amp;)? Guides <span class="total-pages">13 pages<\/span>/);
+  assert.match(html, /Last updated: December 28, 2026/);
 });
 
 test('the partners page links to the employer guide', () => {
